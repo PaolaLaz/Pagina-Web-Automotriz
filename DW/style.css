@@ -1,0 +1,335 @@
+@import url('https://fonts.googleapis.com/css2?family=Big+Shoulders+Text:wght@100..900&display=swap');
+@font-face {
+    font-family: 'Gladifilthefte';
+    src: url('fonts/Gladifilthefte.ttf') format('truetype'); /* Ruta al archivo de fuente */
+    font-weight: normal;
+    font-style: normal;
+}
+@font-face {
+    font-family: 'Speedway';
+    src: url('fonts/Speedway.ttf') format('truetype'); /* Ruta al archivo de fuente */
+    font-weight: normal;
+    font-style: normal;
+}
+
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+    font-family: 'Poppins', sans-serif;
+    cursor: url('img/ve.png') 32 32, none;
+}
+
+body {
+    background-color: #000000; /* Fondo claro */
+    color: #000000;
+}
+.about-text {
+    color: #ffffff; /* Cambia el color del texto general */
+}
+
+.title {
+    color: #ffffff; /* Cambia el color del título específicamente */
+}
+
+/*.container {
+    width: 1366px;
+    height: 1800px;
+    margin: 0 auto; /* Centra horizontalmente en la pantalla 
+  /*  position: relative; /* Opcional, permite posicionar elementos hijos dentro del contenedor 
+}*/
+
+header{
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+}
+header nav {
+    width: 90%;
+    margin: auto;
+    display: flex;
+    justify-content: center; /* Centra el contenido horizontalmente */
+    align-items: center; /* Alinea los elementos verticalmente */
+    height: 80px;
+    position: relative;
+}
+
+header nav .menu {
+    display: flex;
+    justify-content: center; /* Centra los elementos del menú */
+    align-items: center;
+    gap: 30px; /* Espacio entre los enlaces */
+}
+
+header nav .logo {
+    position: absolute;
+    left: 10px; /* Ajusta según sea necesario */
+    top: 50%;
+    transform: translateY(-50%);
+    width: 150px;
+}
+nav .menu a{
+    color: #fff;
+    margin-left: 30px;
+    position: relative;
+    font-family: 'Big Shoulders Text';
+}
+nav .menu a::after{
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0%;
+    height: 2px;
+    background-color: #dd0707;
+    transition: 0.4s;
+    font-family: 'Big Shoulders Text';
+}
+nav .menu a:hover::after{
+    width: 100%;
+    font-family: 'Big Shoulders Text';
+}
+nav .social a i{
+    color: #fff;
+    font-size: 22px;
+    margin-left: 10px;
+    transition: 0.3s;
+    font-family: 'Big Shoulders Text';
+}
+nav .social a i:hover{
+    transform: scale(1.3);
+    color: #dd0707;
+}
+
+.hero{
+    width: 100%;
+    height: 100vh;
+    background: url(img/bg.jpg);
+    background-position: center;
+    background-size: cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.hero .text{
+    width: 90%;
+    margin: auto;
+   
+}
+.hero .text h4{
+    font-size: 40px;
+    color: #fff;
+    font-weight: 500;
+    margin-bottom: 10px;
+    font-family: 'Gladifilthefte';
+}
+.hero .text h1{
+    color: #fff;
+    font-size: 65px;
+    text-transform: uppercase;
+    line-height: 1;
+    margin-bottom: 30px;
+    font-family: 'Gladifilthefte';
+}
+.hero .text h1 span{
+    color: #dd0707;
+    font-size: 100px;
+    font-style: oblique;
+    font-family: 'Gladifilthefte';
+}
+.hero .text p{
+    color: #fff;
+    margin-bottom: 30px;
+}
+.hero .text .btn{
+    padding: 10px 30px;
+    background-color: #dd0707;
+    text-transform: uppercase;
+    color: #fff;
+    font-weight: bold;
+    border-radius: 30px;
+    border: 2px solid #dd0707;
+    transition: 0.3s;
+}
+.hero .text .btn:hover{
+    background-color: transparent;
+}
+
+.about{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(17rem, auto));
+    gap: 1.5rem;
+}
+.about-img img{
+    border-radius: 0.5rem;
+}
+.about-text h2{
+    font-size: 2.0rem;
+    text-transform: uppercase;
+    font-family: 'Gladifilthefte';
+}
+.about-text p{
+    font-size: 1.0rem;
+    margin: 0.5rem  0  1.1rem;
+    font-family: 'Big Shoulders Text';
+}
+
+.heading{
+    text-align: center;
+}
+.heading h2{
+    font-size: 1.8rem;
+    text-transform: uppercase;
+    font-family: 'Gladifilthefte';
+}
+
+header.sticky{
+    padding: 12px 14%;
+    background: var(--other-color);
+}
+
+.toggle-content-btn {
+    display: block; /* Asegura que sea un bloque para posicionarlo fácilmente */
+    margin: 20px auto; /* Centra horizontalmente */
+    padding: 15px 40px; /* Espaciado interno */
+    background-color: #dd0707; /* Color de fondo */
+    color: #fff; /* Color del texto */
+    font-size: 1rem; /* Tamaño del texto */
+    font-family: 'Big Shoulders Text', sans-serif; /* Fuente personalizada */
+    font-weight: bold;
+    border: 2px solid #dd0707; /* Borde del mismo color */
+    border-radius: 30px; /* Bordes redondeados */
+    cursor: pointer; /* Cambia el cursor al pasar sobre el botón */
+    transition: background-color 0.3s ease, color 0.3s ease; /* Transiciones suaves */
+    text-transform: uppercase; /* Texto en mayúsculas */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2); /* Sombra */
+}
+
+.toggle-content-btn:hover {
+    background-color: transparent; /* Fondo transparente al pasar el ratón */
+    color: #dd0707; /* Texto rojo */
+}
+
+.toggle-content-btn:active {
+    transform: scale(0.98); /* Efecto de presionar */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2); /* Reducir sombra */
+}
+
+.slider-frame {
+	width: 1050px; /* Ancho ajustado al tamaño de las imágenes */
+	height: auto;
+	margin: 50px auto 0;
+	overflow: hidden;
+}
+
+.slider-frame ul {
+	display: flex;
+	padding: 0;
+	width: 200%; /* Dos imágenes, cada una ocupa el 100% del contenedor */
+	margin: 0;
+	animation: slide 15s infinite alternate ease-in-out; /* Duración ajustada */
+}
+
+.slider-frame li {
+	width: 50%; /* Cada imagen ocupa la mitad del ancho del ul */
+	list-style: none;
+}
+
+.slider-frame img {
+	width: 100%; /* Asegura que las imágenes llenen completamente su contenedor */
+	height: auto; /* Mantén la proporción */
+}
+
+@keyframes slide {
+	0%, 50% {margin-left: 0;} /* Primera imagen visible */
+	100% {margin-left: -100%;} /* Segunda imagen visible */
+}
+
+
+.contenido{
+    padding: 30px 14% 70px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, auto));
+    gap: 2rem;
+    text-align: center;
+}
+
+.cont-box{
+    padding: 43px 43px 43px 43px;
+    background: #9f9f9f;
+    border-radius: 3rem;
+}
+.cont-box img{
+    width: 100px;
+    max-width: 50px;
+    height: auto;
+}
+.cont-box h3{
+    color: #fff;
+    font-size: 18px;
+    margin: 16px 0;
+    font-family: 'Speedway';
+}
+
+.cont-box a{
+    color: #dd0707;
+    font-size: var(--p-font);
+    letter-spacing: 1px;
+    transition: all .50s ease;
+    font-family: 'Big Shoulders Text';
+}
+.cont-box a:hover{
+    color: var(--main-color);
+}
+
+#scrollBtn{
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    border: none;
+    outline: none;
+    background-color: #dd0707;
+    cursor: pointer;
+    color: white;
+    padding: 15px;
+    border-radius: 50%;
+}
+#scrollBtn:hover{
+    background-color: #fff;
+}
+
+footer {
+    background-color: #000; /* Fondo oscuro */
+    color: #fff; /* Texto blanco */
+    padding: 20px 0;
+    text-align: center;
+}
+
+#copyright {
+    font-family: 'Big Shoulders Text'; /* Usando la fuente de Google */
+    font-size: 0.9rem;
+    line-height: 1.6;
+    width: 90%;
+    margin: auto;
+    padding: 10px;
+    border-top: 1px solid #555; /* Línea superior */
+}
+
+#copyright p {
+    margin-bottom: 10px;
+    font-family: 'Big Shoulders Text';
+}
+
+footer a {
+    color: #dd0707; /* Rojo */
+    text-decoration: none;
+    transition: color 0.3s;
+    font-family: 'Big Shoulders Text';
+}
+
+footer a:hover {
+    color: #ff6666; /* Color más claro al pasar el ratón */
+    font-family: 'Big Shoulders Text';
+}

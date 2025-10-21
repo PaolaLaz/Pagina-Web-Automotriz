@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="ScottMotorsApp">
+<head> 
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="img/Scott Motors Logo black.png"/>
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Contacto | Scott Motors</title>
+    <link rel="stylesheet" href="styles.css">
+      <!--FONT-->
+      <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Text:wght@100..900&display=swap" rel="stylesheet">
+      <!-- Incluir Bootstrap -->
+      <link rel="stylesheet" href="css/bootstrap.min.css">
+
+      <!-- Animate.css -->
+   
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+      <!-- Incluir AngularJS -->
+      <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+      <script src="js/app.js"></script>
+
+
+ <!-- Link Font Awesome -->
+ <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+
+    <div class="content">
+        <header>
+            <nav>
+                <img src="img/logo2.png" class="logo animate__animated animate__lightSpeedInLeft" alt="">
+                <div class="menu">
+                    <a href="index.html">Inicio</a>
+                    <a href="mantenimiento.html">Mantenimiento</a>
+                    <a href="contacto.html">Contacto</a>
+                </div>
+    
+                <div class="social">
+                   
+                </div>
+            </nav>
+        </header>
+        <br>
+        <br>
+      
+      
+            <h1 class="logo">Contacto </h1>
+
+            <div class="contact-wrapper animated bounceInUp" ng-controller="ContactController">
+                <div class="contact-form">
+                    
+                <div>
+                            <h3>Contactanos</h3>
+                        <form #myForm="ngForm" (ngSubmit)="submitForm(myForm)" id="myForm">
+                            <p> 
+                                <label for="name">Nombre Completo:</label>
+                                <input type="text" name="name" id="name" ngModel required>
+                                <div *ngIf="name.invalid && name.touched">
+                                </div>
+                            </p>
+
+                            <p>
+                                <label for="email">Email: </label>
+                                <input type="email" name="email" id="email" ngModel required>
+                                <div *ngIf="email.invalid && email.touched">
+                                </div>
+                            </p>
+                            <p>
+                                <label for="phone">Número de telefono:</label>
+                                <input type="tel" name="phone" id="phone" ngModel required>
+                                <div *ngIf="phone.invalid && phone.touched">
+                                </div>
+                            </p>
+
+                            <p>
+                                <label>Selecciona un motivo de contacto:</label>
+                                <select ng-model="formData.motivo" ng-options="motivo.opcion for motivo in motivos">  
+                                </select>
+                            </p>
+                            
+                        
+                            <p class="block">
+                            <label>Mensaje</label> 
+                                <textarea name="message" rows="3"></textarea>
+                                <div *ngIf="name.invalid && name.touched">
+                                </div>
+                            </p>
+                            <p class="block">
+                                <form ng-submit="submitForm()">
+                                    <button type="submit" ng-click="enviado()" [disabled]="!myForm.valid">Enviar</button>
+                                </form>
+                            </p>
+                        </form>
+                </div>
+                    
+                </div>
+                <div class="contact-info">
+                    <h4>Nuestra Información</h4>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Scott Motors</li>
+                        <li><i class="fas fa-phone"></i> (111) 111 111 111</li>
+                        <li><i class="fas fa-envelope-open-text"></i> contact@website.com</li>
+                    </ul>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Libero provident ipsam necessitatibus repellendus?</p>
+                    <p>Company.com</p>
+
+                    <div ng-show="Enviado">
+                        <p class="success-message">
+                            ¡Gracias por contactarnos! Revisaremos tu mensaje pronto.
+                        </p>
+                        <img ng-src="img/girl1.gif">
+                    </div>
+                </div>
+            </div>
+       
+
+        
+        <br>
+        <br>
+        <br>
+        <!-- Sección del Mapa -->
+            <section id="mapa" class="map-section">
+                <h2>Ubicación</h2>
+            <div class="map-container">
+              <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d126743.90272714247!2d-99.1332105!3d19.4326077!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85d1ff3628ad2b09%3A0x8e01d4b6e0788d29!2sCiudad%20de%20M%C3%A9xico!5e0!3m2!1ses-419!2smx!4v1639560469211!5m2!1ses-419!2smx"
+            width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+    </div>
+</section>
+
+        </div>
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+        <!--Contenido-->
+    <section class="contenido">
+        <div class="animate__animated animate__zoomInLeft cont-box">
+         <img src="img/po.png" alt="">
+         <h3>P O T E N C I A</h3>
+         <a href="#">Un lugar donde arreglar</a>
+        </div> 
+ 
+        <div class="animate__animated animate__zoomInUp cont-box">
+         <img src="img/se.png" alt="">
+         <h3>S E G U R I D A D</h3>
+         <a href="#">Confiar en el proceso</a>
+        </div> 
+ 
+ 
+        <div class="animate__animated animate__zoomInRight cont-box">
+         <img src="img/es.png" alt="">
+         <h3>E S T A B I L I D A D</h3>
+         <a href="#">Al cual regresar</a>
+        </div> 
+ 
+     </section>
+
+     <!--btn hacia arriba-->
+     <button id="scrollBtn">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="3.5" stroke="black" width="48" height="48">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5" />
+        </svg>        
+    </button>
+    <script src="js/lib/btn.js"></script>
+
+ <br>
+ <br>
+ <br>
+        
+            <footer>
+                <section id="copyright">
+                    <p>&copy; 2024 [Scott Motors]. Todos los derechos reservados.</p>
+                    <p>
+                        Las fuentes y recursos visuales utilizados en este sitio son propiedad de sus respectivos autores. La fuente "<strong>Gladifilthefte</strong>" fue descargada desde <a href="https://www.dafont.com" target="_blank">DaFont</a> y es utilizada de acuerdo con los términos de licencia del autor. Por favor, revisa la <a href="Licensed with a Creative Commons attribution license." target="_blank">https://www.dafont.com/es/forum/read/486606/licencia-de-uso-license?highlight=1035630</a> para obtener información adicional sobre su uso.
+                    </p>
+                </section>
+            </footer>
+            
+   
+    <script>
+        let heroBg = document.querySelector('.hero');
+
+        setInterval(() => {
+            heroBg.style.backgroundImage = "url(img/bg-light.jpg)"
+            
+            setTimeout(() => {
+                heroBg.style.backgroundImage = "url(img/bg.jpg)"
+            }, 1000);
+        }, 2200);
+    </script>
+    </div>
+    
+</body>
+</html>

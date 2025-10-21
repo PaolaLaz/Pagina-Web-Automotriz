@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="ScottMotorsApp">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="img/Scott Motors Logo black.png"/>
+    <title>Mantenimiento | Scott Motors</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="styless.css">
+     <!-- Animaciones -->
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+     <!-- Incluir AngularJS -->
+     <script src="js/lib/angular.min.js"></script>
+     <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+     <script src="js/app.js"></script>
+</head>
+<body>
+    <div class="container mt-5" ng-controller="MaintenanceController">
+        
+        <!-- Header con navegación -->
+        <header>
+            <nav>
+                <img src="img/logo2.png" class="logo animate__animated animate__lightSpeedInLeft" alt="Scott Motors Logo">
+                <div class="menu">
+                    <a href="index.html">Inicio</a>
+                    <a href="mantenimiento.html">Mantenimiento</a>
+                    <a href="contacto.html">Contacto</a>
+                </div>
+            </nav>
+<br>
+<br>
+            <!-- Banner -->
+             <div class="banner">
+                <img src="img/banner.png" class="animate__animated animate__zoomInRight" alt="Scott Motors Banner">
+            </div>
+        </header>
+        
+               <!-- Filtros -->
+<section class="mt-4">
+    <h2>Filtrar Automóviles</h2>
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label>Filtrar por Marca:</label>
+            <select ng-model="selectedBrand" class="form-control">
+                <option value="">Todas</option>
+                <option ng-repeat="brand in uniqueBrands">{{ brand }}</option>
+            </select>
+        </div>
+        <div class="col-md-6 mb-3">
+            <label>Filtrar por Año:</label>
+            <select ng-model="selectedYear" class="form-control">
+                <option value="">Todos</option>
+                <option ng-repeat="year in uniqueYears">{{ year }}</option>
+            </select>
+        </div>
+
+        <!-- Gestión de Automóviles -->
+        <section class="mt-4">
+            <h2>Gestión de Automóviles</h2>
+           <br> 
+            <!-- Tabla de Automóviles -->
+<table class="table table-bordered mt-4">
+    <thead>
+        <tr>
+            <th>ID </th> 
+            <th>Marca</th>
+            <th>Modelo</th>
+            <th>Año</th> 
+            <th>Color</th>
+            <th>Precio MXN</th>
+            <th>Foto</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr ng-repeat="car in cars | filter:{ brand: selectedBrand, year: selectedYear }">
+            <td>{{ car.id }}</td>
+            <td>{{ car.brand }}</td>
+            <td>{{ car.model }}</td>
+            <td>{{ car.year }}</td>
+            <td>{{ car.color }}</td>
+            <td>{{ car.price | currency:"$" }}</td>
+            <td>
+                <img ng-src="{{ car.foto }}" class="animate__animated animate__flash"  alt="{{ car.model }}" style="width: 150px; height: auto;">
+            </td>
+        </tr>
+    </tbody>
+</table>
+
+        </section>
+
+         <!-- Footer con copyright y detalles de fuentes -->
+        <footer>
+            <section id="copyright">
+                <p>&copy; 2024 Scott Motors. Todos los derechos reservados.</p>
+                <p>
+                    Las fuentes y recursos visuales utilizados en este sitio son propiedad de sus respectivos autores. La fuente "<strong>Gladifilthefte</strong>" fue descargada desde <a href="https://www.dafont.com" target="_blank" aria-label="Abrir DaFont en una nueva pestaña">DaFont</a>.
+                    Consulta la <a href="https://www.dafont.com/es/forum/read/486606/licencia-de-uso-license?highlight=1035630" target="_blank" aria-label="Consulta de licencia en DaFont">licencia</a> para más detalles.
+                </p>
+            </section>
+        </footer>
+        <!--btn hacia arriba-->
+        <button id="scrollBtn">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="3.5" stroke="black" width="48" height="48">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5" />
+            </svg>        
+        </button>
+        <script src="js/lib/btn.js"></script>
+
+         <!-- Script de cambio de imagen de fondo -->
+         <script>
+            const heroBg = document.querySelector('.hero');
+            let backgroundImages = ["img/bg-light.jpg", "img/bg.jpg"];
+            let index = 0;
+            setInterval(() => {
+                heroBg.style.backgroundImage = `url(${backgroundImages[index]})`;
+                index = (index + 1) % backgroundImages.length;
+            }, 2200);
+        </script>
+
+    </div>
+</section>
+</body>
+</html>

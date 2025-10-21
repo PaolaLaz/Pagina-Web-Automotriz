@@ -1,0 +1,391 @@
+@import url('https://fonts.googleapis.com/css2?family=Big+Shoulders+Text:wght@100..900&display=swap');
+@font-face {
+    font-family: 'Gladifilthefte';
+    src: url('fonts/Gladifilthefte.ttf') format('truetype'); /* Ruta al archivo de fuente */
+    font-weight: normal;
+    font-style: normal;
+}
+@font-face {
+    font-family: 'Speedway';
+    src: url('fonts/Speedway.ttf') format('truetype'); /* Ruta al archivo de fuente */
+    font-weight: normal;
+    font-style: normal;
+}
+
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+    font-family: 'Poppins', sans-serif;
+    cursor: url('img/ve.png') 32 32, none;
+}
+
+
+body {
+    background: url('img/bg.jpg');
+    color: #fff;
+    line-height: 1.6;
+    padding: 0 1.5em;
+}
+
+/*.container {
+    max-width: 1366px;
+    min-height: 1800px; 
+    margin: 0 auto;
+    overflow-y: auto;
+}*/
+header{
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+}
+header nav {
+    width: 90%;
+    margin: auto;
+    display: flex;
+    justify-content: center; /* Centra el contenido horizontalmente */
+    align-items: center; /* Alinea los elementos verticalmente */
+    height: 80px;
+    position: relative;
+}
+
+header nav .menu {
+    display: flex;
+    justify-content: center; /* Centra los elementos del menú */
+    align-items: center;
+    gap: 30px; /* Espacio entre los enlaces */
+}
+
+header nav .logo {
+    position: absolute;
+    left: 10px; /* Ajusta según sea necesario */
+    top: 50%;
+    transform: translateY(-50%);
+    width: 150px;
+}
+nav .menu a{
+    color: #fff;
+    margin-left: 30px;
+    position: relative;
+    font-family: 'Big Shoulders Text';
+}
+nav .menu a::after{
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0%;
+    height: 2px;
+    background-color: #dd0707;
+    transition: 0.4s;
+    font-family: 'Big Shoulders Text';
+}
+nav .menu a:hover::after{
+    width: 100%;
+    font-family: 'Big Shoulders Text';
+}
+nav .social a i{
+    color: #fff;
+    font-size: 22px;
+    margin-left: 10px;
+    transition: 0.3s;
+    font-family: 'Big Shoulders Text';
+}
+nav .social a i:hover{
+    transform: scale(1.3);
+    color: #dd0707;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+}
+
+.logo {
+    text-align: center;
+    font-size: 3em;
+    font-family: 'Gladifilthefte';
+}
+
+.logo span {
+    color: #B70E21;
+
+}
+
+.contact-wrapper {
+    box-shadow: 0 0 20px 0 rgba(255, 255, 255, .3);
+}
+
+.contact-wrapper > * {
+    padding: 1em;
+}
+
+.contact-form {
+    background: #000;
+    font-family: 'Gladifilthefte';
+}
+
+.contact-form form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    
+}
+
+.contact-form form label {
+    display: block;
+    font-family: 'Big Shoulders Text';
+
+}
+
+.contact-form form p {
+    margin: 0;
+    padding: 1em;
+    font-family: 'Gladifilthefte';
+}
+
+.contact-form form .block {
+    grid-column: 1 / 3;
+    font-family: 'Big Shoulders Text';
+    
+}
+
+.contact-form form button,
+.contact-form form input,
+.contact-form form textarea {
+    width: 100%;
+    padding: .7em;
+    border: none;
+    background: none;
+    outline: 0;
+    color: #fff;
+    border-bottom: 1px solid #d63031;
+    font-family: 'Big Shoulders Text';
+}
+
+.contact-form form button {
+    background: #B70E21;
+    border: 0;
+    text-transform: uppercase;
+    padding: 1em;
+    font-family: 'Big Shoulders Text';
+}
+
+.contact-form form button:hover,
+.contact-form form button:focus {
+    background: #d63031;
+    color: #fff;
+    transition: background-color 1s ease-out;
+    outline: 0;
+    font-family: 'Big Shoulders Text';
+}
+/* CONTACT INFO */
+.contact-info {
+    background: #000;
+    font-family: 'Big Shoulders Text';
+}
+
+.contact-info h4, .contact-info ul, .contact-info p {
+    text-align: center;
+    margin: 0 0 1rem 0;
+    font-family: 'Big Shoulders Text';
+}
+
+/* LARGE SIZE */
+@media(min-width: 700px) {
+    body {
+        padding: 0 4em;
+    }
+    .contact-wrapper {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+    }
+    .contact-wrapper > * {
+        padding: 2em;
+    }
+    .contact-info h4,
+    .contact-info ul,
+    .contact-info p {
+        text-align: left;
+    }
+}
+
+/* Estilos de la sección del mapa */
+.map-section {
+    text-align: center;
+    padding: 40px 0;
+    color: #fff;
+    font-family: 'Big Shoulders Text';
+    background: #000;
+
+}
+
+.map-section h2 {
+    font-size: 2em;
+    color: #B70E21; /* Color de texto */
+    margin-bottom: 20px;
+    font-family: 'Gladifilthefte';
+}
+
+.map-container {
+    max-width: 1200px; /* Tamaño máximo */
+    margin: auto;
+    border: 5px solid #dd0707; /* Borde alrededor del mapa */
+}
+ /*CONTENIDO*/
+.contenido{
+    padding: 30px 14% 70px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, auto));
+    gap: 2rem;
+    text-align: center;
+}
+
+.cont-box{
+    padding: 43px 43px 43px 43px;
+    background: #9f9f9f;
+    border-radius: 3rem;
+}
+.cont-box img{
+    width: 100px;
+    max-width: 50px;
+    height: auto;
+}
+.cont-box h3{
+    font-size: 18px;
+    margin: 16px 0;
+    font-family: 'Speedway';
+    
+}
+
+.cont-box a{
+    color: #dd0707;
+    font-size: var(--p-font);
+    letter-spacing: 1px;
+    transition: all .50s ease;
+    font-family: 'Big Shoulders Text';
+}
+.cont-box a:hover{
+    color: var(--main-color);
+}
+
+#scrollBtn{
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    border: none;
+    outline: none;
+    background-color: #dd0707;
+    cursor: pointer;
+    color: white;
+    padding: 15px;
+    border-radius: 50%;
+}
+#scrollBtn:hover{
+    background-color: #fff;
+}
+
+/*PIE DE PAGINA*/
+footer {
+    background-color: #000; /* Fondo oscuro */
+    color: #fff; /* Texto blanco */
+    padding: 20px 0;
+    text-align: center;
+}
+
+#copyright {
+    font-family: 'Big Shoulders Text'; /* Usando la fuente de Google */
+    font-size: 0.9rem;
+    line-height: 1.6;
+    width: 90%;
+    margin: auto;
+    padding: 10px;
+    border-top: 1px solid #555; /* Línea superior */
+}
+
+#copyright p {
+    margin-bottom: 10px;
+    font-family: 'Big Shoulders Text';
+}
+
+footer a {
+    color: #dd0707; /* Rojo */
+    text-decoration: none;
+    transition: color 0.3s;
+    font-family: 'Big Shoulders Text';
+}
+
+footer a:hover {
+    color: #ff6666; /* Color más claro al pasar el ratón */
+    font-family: 'Big Shoulders Text';
+}
+
+.is-invalid {
+    border: 1px solid red;
+}
+.error-message {
+    color: red;
+    font-size: 0.9em;
+}
+.success-message {
+    text-align: center;
+    max-width: 500px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  
+  .success-message__icon {
+    max-width: 75px;
+  }
+  
+  .success-message__title {
+    color: #3DC480;
+    transform: translateY(25px);
+    opacity: 0;
+    transition: all 200ms ease;
+  }
+  .active .success-message__title {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  
+  .success-message__content {
+    color: #FFFFFF;
+    transform: translateY(25px);
+    opacity: 0;
+    transition: all 200ms ease;
+    transition-delay: 50ms;
+  }
+  .active .success-message__content {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  
+  .icon-checkmark circle {
+    fill: #3DC480;
+    transform-origin: 50% 50%;
+    transform: scale(0);
+    transition: transform 200ms cubic-bezier(0.22, 0.96, 0.38, 0.98);
+  }
+  .icon-checkmark path {
+    transition: stroke-dashoffset 350ms ease;
+    transition-delay: 100ms;
+  }
+  .active .icon-checkmark circle {
+    transform: scale(1);
+  }
+  
+  .success-button__content {
+       transform: translateY(25px);
+       opacity: 0;
+       transition: all 200ms ease;
+       transition-delay: 50ms;
+  }
+  
+  .active .success-button__content {
+     transform: translateY(0);
+     opacity: 1;
+  }
